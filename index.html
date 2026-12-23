@@ -1,135 +1,20 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17120f">
-<title>Beryll DOCX to EPUB</title>
-<meta name="description" content="Combine a ZIP of DOCX chapters into one EPUB ebook. Files are processed locally in your browser.">
-<style>
-:root{color-scheme:dark;--bg:#100e0c;--panel:#1b1714;--panel2:#231d18;--line:#3b3027;--text:#f6eee5;--muted:#b7a99b;--orange:#f39a35;--orange2:#ffb65c;--green:#91c99b;--red:#ff8585}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#392416 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-.wrap{width:min(900px,calc(100% - 32px));margin:0 auto;padding:34px 0 60px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,var(--orange2),#c76519);display:grid;place-items:center;color:#21150b;font-weight:900;font-size:21px;box-shadow:0 5px 24px #f39a3533}.brand strong{font-size:18px;letter-spacing:.2px}.brand span{display:block;color:var(--muted);font-size:12px}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0 0 12px;letter-spacing:-1.4px}h1 em{font-style:normal;color:var(--orange)}.intro{color:var(--muted);max-width:650px;margin:0 0 26px}
-.card{background:linear-gradient(180deg,#211b16,#191512);border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 14px 45px #0003}.section-title{font-size:17px;font-weight:750;margin:0 0 5px}.hint{font-size:13px;color:var(--muted);margin:0 0 18px}
-.drop{border:1.5px dashed #79502e;background:#211a14;border-radius:14px;padding:30px 18px;text-align:center;cursor:pointer;transition:.2s}.drop:hover,.drop.over{border-color:var(--orange);background:#2a2017}.drop .icon{font-size:32px;display:block;margin-bottom:8px}.drop strong{display:block;font-size:16px}.drop small{display:block;color:var(--muted);margin-top:5px}.drop input{display:none}
-.fileline{display:none;margin-top:13px;padding:12px 14px;background:#15120f;border:1px solid var(--line);border-radius:10px;align-items:center;justify-content:space-between;gap:10px;font-size:13px}.fileline.show{display:flex}.fileline span{overflow-wrap:anywhere}.fileline button{border:0;background:none;color:var(--orange2);cursor:pointer;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;font-size:13px;font-weight:650;color:#e6d5c4;margin-bottom:7px}.field input{width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line);background:#120f0d;color:var(--text);font:inherit;outline:none}.field input:focus{border-color:var(--orange)}
-.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}.primary{border:0;border-radius:11px;background:linear-gradient(135deg,var(--orange2),#e17b21);color:#24170c;padding:13px 21px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 7px 20px #e17b2133}.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}.privacy{font-size:12px;color:var(--muted)}
-.progress{display:none;margin-top:20px}.progress.show{display:block}.bar{height:8px;border-radius:10px;background:#100e0c;overflow:hidden;border:1px solid var(--line)}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e17b21,var(--orange2));transition:width .2s}.status{font-size:13px;color:var(--muted);margin-top:8px}.status.error{color:var(--red)}.status.success{color:var(--green)}
-.chapter-box{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:15px}.chapter-box.show{display:block}.chapter-box strong{font-size:13px}.chapter-list{max-height:180px;overflow:auto;padding:0;margin:8px 0 0;list-style:none}.chapter-list li{padding:6px 0;border-bottom:1px solid #ffffff0c;color:#d9cabb;font-size:13px;display:flex;gap:10px}.chapter-list b{color:var(--orange2);font-weight:650;min-width:28px}
-footer{text-align:center;color:#897d71;font-size:12px;margin-top:28px}footer a{color:var(--orange2);text-decoration:none}
-@media(max-width:600px){.wrap{padding-top:22px}.card{padding:18px}.grid{grid-template-columns:1fr;gap:12px}.drop{padding:25px 12px}.actions{align-items:stretch;flex-direction:column}.primary{width:100%}.privacy{text-align:center}}
-</style>
-</head>
-<body>
-<main class="wrap">
-<header class="brand"><div class="mark">B</div><div><strong>BERYLL TOOLS</strong><span>Simple tools for your reading workflow</span></div></header>
-<h1>DOCX ZIP <em>to EPUB</em></h1>
-<p class="intro">Turn a folder of Word chapter files into one neatly organised EPUB ebook. Upload a ZIP, add your book details, and convert.</p>
-<section class="card">
-<h2 class="section-title">1. Choose your chapter ZIP</h2>
-<p class="hint">Your ZIP can contain DOCX files in its main folder or inside subfolders. Chapters are sorted by their filenames.</p>
-<label class="drop" id="drop">
-<span class="icon">📚</span><strong>Tap to choose a ZIP file</strong><small>or drag and drop it here · ZIP format only</small>
-<input id="zipInput" type="file" accept=".zip,application/zip">
-</label>
-<div class="fileline" id="fileline"><span id="fileName"></span><button id="removeFile" type="button">Remove</button></div>
-</section>
-<section class="card">
-<h2 class="section-title">2. Book details</h2>
-<p class="hint">These details will appear in your EPUB's book information.</p>
-<div class="grid">
-<div class="field"><label for="bookTitle">Book title</label><input id="bookTitle" type="text" placeholder="Enter the novel title"></div>
-<div class="field"><label for="author">Author</label><input id="author" type="text" placeholder="Unknown author"></div>
-</div>
-<div class="actions">
-<button class="primary" id="convert" type="button" disabled>Convert to EPUB</button>
-<span class="privacy">🔒 Your files stay on your device.</span>
-</div>
-<div class="progress" id="progress"><div class="bar"><i id="bar"></i></div><div class="status" id="status" aria-live="polite">Preparing…</div></div>
-<div class="chapter-box" id="chapterBox"><strong id="chapterCount"></strong><ol class="chapter-list" id="chapterList"></ol></div>
-</section>
-<footer>BERYLL TOOLS · Files are processed locally in your browser.</footer>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js"></script>
-<script>
-(() => {
-const $ = id => document.getElementById(id);
-let selectedFile = null;
-const input = $('zipInput'), drop = $('drop'), convert = $('convert');
-function setFile(file){
- if(!file)return;
- if(!/\.zip$/i.test(file.name)){showStatus('Please choose a .zip file.','error');return;}
- selectedFile=file;$('fileName').textContent=file.name+' · '+formatSize(file.size);$('fileline').classList.add('show');convert.disabled=false;
- $('progress').classList.remove('show');$('chapterBox').classList.remove('show');
-}
-function formatSize(n){return n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';}
-function showStatus(message,type=''){ $('progress').classList.add('show');$('status').textContent=message;$('status').className='status '+type;}
-function progress(percent,message){$('bar').style.width=percent+'%';showStatus(message);}
-drop.addEventListener('click',e=>{if(e.target!==input)input.click();});
-input.addEventListener('change',()=>setFile(input.files[0]));
-$('removeFile').addEventListener('click',()=>{selectedFile=null;input.value='';$('fileline').classList.remove('show');convert.disabled=true;$('progress').classList.remove('show');$('chapterBox').classList.remove('show');});
-['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
-['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
-drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
-function cleanTitle(name){return name.replace(/\.docx$/i,'').replace(/^\s*\d+\s*[-_. )]+\s*/,'').replace(/[_]+/g,' ').trim()||'Chapter';}
-function sortKey(name){return name.toLocaleLowerCase().replace(/(\d+)/g,n=>n.padStart(12,'0'));}
-function safeName(s){return (s||'book').normalize('NFKD').replace(/[^\w -]+/g,'').trim().replace(/\s+/g,'-').slice(0,90)||'book';}
-function xhtmlEscape(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function makeXhtml(title,body,index){
- return '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en"><head><title>'+xhtmlEscape(title)+'</title><link rel="stylesheet" type="text/css" href="../styles/book.css"/></head><body><section epub:type="chapter"><h1>'+xhtmlEscape(title)+'</h1>'+body+'</section></body></html>';
-}
-convert.addEventListener('click',async()=>{
- if(!selectedFile)return;
- if(!window.JSZip||!window.mammoth){showStatus('A required library did not load. Check your internet connection and reload the page.','error');return;}
- convert.disabled=true;$('chapterBox').classList.remove('show');$('bar').style.width='0%';
- try{
-  progress(3,'Opening ZIP file…');
-  const archive=await JSZip.loadAsync(selectedFile);
-  const files=Object.values(archive.files).filter(f=>!f.dir&&/\.docx$/i.test(f.name)&&!f.name.split('/').some(p=>p.startsWith('.'))&&!f.name.includes('__MACOSX/')).sort((a,b)=>sortKey(a.name).localeCompare(sortKey(b.name)));
-  if(!files.length)throw new Error('No DOCX files were found in this ZIP.');
-  const chapters=[];
-  for(let i=0;i<files.length;i++){
-   const f=files[i];progress(8+Math.round((i/files.length)*70),'Converting chapter '+(i+1)+' of '+files.length+'…');
-   const buffer=await f.async('arraybuffer');
-   const result=await mammoth.convertToHtml({arrayBuffer:buffer});
-   let body=result.value||'<p></p>';
-   // Mammoth emits semantic HTML; remove unsafe embedded elements before packaging.
-   const doc=new DOMParser().parseFromString('<div>'+body+'</div>','text/html');
-   doc.querySelectorAll('script,style,iframe,object,embed,form').forEach(n=>n.remove());
-   doc.querySelectorAll('*').forEach(el=>[...el.attributes].forEach(a=>{if(/^on/i.test(a.name)||((a.name==='href'||a.name==='src')&&/^javascript:/i.test(a.value)))el.removeAttribute(a.name);}));
-   body=doc.body.firstElementChild?doc.body.firstElementChild.innerHTML:'<p></p>';
-   chapters.push({title:cleanTitle(f.name.split('/').pop()),body});
-  }
-  progress(82,'Building EPUB and table of contents…');
-  const title=$('bookTitle').value.trim()||'Untitled Book',author=$('author').value.trim()||'Unknown author',id='urn:uuid:'+crypto.randomUUID();
-  const epub=new JSZip();
-  epub.file('mimetype','application/epub+zip',{compression:'STORE'});
-  epub.file('META-INF/container.xml','<?xml version="1.0" encoding="UTF-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
-  const css='body{font-family:serif;line-height:1.65;margin:5%;}h1{text-align:center;font-size:1.5em;margin:0 0 2em;}p{margin:0 0 1em;text-indent:1.2em;}strong,b{font-weight:bold}em,i{font-style:italic}s,del,strike{text-decoration:line-through}img{max-width:100%;height:auto}blockquote{margin:1em 1.5em;}';
-  epub.file('OEBPS/styles/book.css',css);
-  const manifest=[],spine=[],nav=[];
-  chapters.forEach((ch,i)=>{
-   const n='chapter-'+String(i+1).padStart(4,'0')+'.xhtml',href='text/'+n;
-   epub.file('OEBPS/'+href,makeXhtml(ch.title,ch.body,i));
-   manifest.push('<item id="c'+(i+1)+'" href="'+href+'" media-type="application/xhtml+xml"/>');
-   spine.push('<itemref idref="c'+(i+1)+'"/>');
-   nav.push('<li><a href="'+href+'">'+xhtmlEscape(ch.title)+'</a></li>');
-  });
-  const navXhtml='<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en"><head><title>Contents</title><link rel="stylesheet" type="text/css" href="styles/book.css"/></head><body><nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+nav.join('')+'</ol></nav></body></html>';
-  epub.file('OEBPS/nav.xhtml',navXhtml);
-  const opf='<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="book-id" xml:lang="en"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="book-id">'+id+'</dc:identifier><dc:title>'+xhtmlEscape(title)+'</dc:title><dc:creator>'+xhtmlEscape(author)+'</dc:creator><dc:language>en</dc:language><meta property="dcterms:modified">'+new Date().toISOString().replace(/\.\d{3}Z$/,'Z')+'</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="styles/book.css" media-type="text/css"/>'+manifest.join('')+'</manifest><spine>'+spine.join('')+'</spine></package>';
-  epub.file('OEBPS/content.opf',opf);
-  progress(94,'Creating your EPUB file…');
-  const blob=await epub.generateAsync({type:'blob',mimeType:'application/epub+zip',compression:'DEFLATE',compressionOptions:{level:6}});
-  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=safeName(title)+'.epub';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-  $('bar').style.width='100%';showStatus('Finished! Your EPUB has been downloaded. ('+chapters.length+' chapters · '+formatSize(blob.size)+')','success');
-  $('chapterCount').textContent=chapters.length+' chapters included';$('chapterList').innerHTML=chapters.map((c,i)=>'<li><b>'+(i+1)+'.</b><span>'+xhtmlEscape(c.title)+'</span></li>').join('');$('chapterBox').classList.add('show');
- }catch(err){console.error(err);showStatus(err.message||'Something went wrong while converting the files.','error');}
- finally{convert.disabled=!selectedFile;}
-});
-})();
-</script>
-</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171717"><title>Beryll DOCX to EPUB</title><style>
+:root{color-scheme:dark;--bg:#111;--panel:#1b1b1b;--line:#333;--text:#f4f4f4;--muted:#aaa;--orange:#f39a35}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}header{text-align:center;padding:30px 18px;background:#1b1b1b;border-bottom:1px solid var(--line)}h1{margin:0;font-size:clamp(1.7rem,5vw,2.5rem)}h1 span{color:var(--orange)}header p,.hint,.muted{color:var(--muted)}main{width:min(760px,calc(100% - 28px));margin:28px auto 55px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}h2{font-size:1.1rem;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:650;margin-bottom:6px}input,select{width:100%;padding:12px;border:1px solid #444;border-radius:8px;background:#101010;color:white;font:inherit}input[type=file]{padding:10px}.drop{border:1px dashed #666;border-radius:10px;padding:16px}button{width:100%;padding:13px;border:0;border-radius:9px;background:var(--orange);color:#171717;font-weight:750;font-size:1rem;margin-top:14px;cursor:pointer}button:disabled{opacity:.45}#chapterList{max-height:230px;overflow:auto;padding-left:25px}#chapterList li{padding:3px 0;color:#ddd}.status{white-space:pre-wrap;color:var(--muted);font-size:.9rem;margin-top:10px}.progress{height:7px;background:#333;border-radius:8px;overflow:hidden;display:none;margin-top:12px}.bar{height:100%;width:0;background:var(--orange)}footer{text-align:center;color:var(--muted);font-size:.82rem;padding-bottom:25px}@media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+</style></head><body><header><h1><span>Beryll</span> DOCX to EPUB</h1><p>Turn a ZIP of chapter documents into one EPUB ebook.</p></header><main>
+<section class="card"><h2>1. Choose your chapter ZIP</h2><div class="drop"><input id="zip" type="file" accept=".zip,application/zip"><p class="hint">ZIP may contain DOCX files in folders. Everything is processed locally in your browser. Nothing is uploaded.</p></div><div id="files" class="status">No ZIP selected.</div><ol id="list"></ol></section>
+<section class="card"><h2>2. Book details</h2><div class="grid"><div><label for="title">Book title</label><input id="title" placeholder="Novel title"></div><div><label for="author">Author</label><input id="author" placeholder="Author name"></div><div><label for="lang">Language</label><select id="lang"><option value="en">English</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option></select></div><div><label for="filename">EPUB filename</label><input id="filename" placeholder="novel.epub"></div></div><p class="hint">Files are sorted naturally by filename (1, 2, 10). Each DOCX becomes a separate chapter.</p></section>
+<section class="card"><h2>3. Create your EPUB</h2><p class="muted">Preserves common formatting, including bold, italics, headings, lists, links, and paragraph breaks. Includes a clickable table of contents.</p><button id="go" disabled>Create EPUB</button><div class="progress" id="progress"><div class="bar" id="bar"></div></div><div id="status" class="status"></div></section></main><footer>Beryll DOCX to EPUB · Your documents stay on your device.</footer>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script><script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script><script>
+const $=id=>document.getElementById(id);let docs=[];
+const sort=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const chapterName=s=>s.replace(/\.docx$/i,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim()||'Chapter';
+$('zip').onchange=async e=>{docs=[];$('list').innerHTML='';$('go').disabled=true;const f=e.target.files[0];if(!f)return;$('files').textContent='Reading ZIP…';try{const z=await JSZip.loadAsync(f);docs=Object.values(z.files).filter(x=>!x.dir&&/\.docx$/i.test(x.name)&&!x.name.includes('__MACOSX/')).sort((a,b)=>sort(a.name.split('/').pop(),b.name.split('/').pop()));if(!docs.length)throw Error('No DOCX files found in this ZIP.');$('files').textContent=docs.length+' DOCX chapter(s) found.';docs.forEach((d,i)=>{const li=document.createElement('li');li.textContent=(i+1)+'. '+d.name.split('/').pop();$('list').append(li)});$('go').disabled=false;if(!$('title').value)$('title').value=f.name.replace(/\.zip$/i,'').replace(/[_-]+/g,' ');if(!$('filename').value)$('filename').value=f.name.replace(/\.zip$/i,'')+'.epub';}catch(err){$('files').textContent='ZIP error: '+err.message;}};
+$('go').onclick=async()=>{if(!docs.length)return;const btn=$('go');btn.disabled=true;$('progress').style.display='block';$('bar').style.width='0%';try{const title=$('title').value.trim()||'Untitled Book',author=$('author').value.trim()||'Unknown',lang=$('lang').value;const chapters=[];for(let i=0;i<docs.length;i++){ $('status').textContent='Converting chapter '+(i+1)+' of '+docs.length+'…';const ab=await docs[i].async('arraybuffer');const converted=await mammoth.convertToHtml({arrayBuffer:ab});chapters.push({title:chapterName(docs[i].name.split('/').pop()),html:converted.value||'<p></p>'});$('bar').style.width=Math.round((i+1)/docs.length*65)+'%';}
+const zip=new JSZip();zip.file('mimetype','application/epub+zip',{compression:'STORE'});zip.folder('META-INF').file('container.xml','<?xml version="1.0" encoding="UTF-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/package.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
+const o=zip.folder('OEBPS');o.file('style.css','body{font-family:serif;line-height:1.6;margin:5%;}h1{text-align:center;margin:0 0 2em;}p{text-indent:1em;margin:.5em 0;}img{max-width:100%;}');
+const manifest=[],spine=[],toc=[];chapters.forEach((c,i)=>{const id='c'+(i+1),href=id+'.xhtml';o.file(href,'<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" lang="'+esc(lang)+'"><head><title>'+esc(c.title)+'</title><link rel="stylesheet" href="style.css" type="text/css"/></head><body><h1>'+esc(c.title)+'</h1>'+c.html+'</body></html>');manifest.push('<item id="'+id+'" href="'+href+'" media-type="application/xhtml+xml"/>');spine.push('<itemref idref="'+id+'"/>');toc.push('<li><a href="'+href+'">'+esc(c.title)+'</a></li>')});
+o.file('nav.xhtml','<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body><nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+toc.join('')+'</ol></nav></body></html>');
+o.file('package.opf','<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">beryll-'+Date.now()+'</dc:identifier><dc:title>'+esc(title)+'</dc:title><dc:creator>'+esc(author)+'</dc:creator><dc:language>'+esc(lang)+'</dc:language><meta property="dcterms:modified">'+new Date().toISOString().replace(/\.\d{3}Z$/,'Z')+'</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="style.css" media-type="text/css"/>'+manifest.join('')+'</manifest><spine>'+spine.join('')+'</spine></package>');
+$('status').textContent='Packaging EPUB…';const blob=await zip.generateAsync({type:'blob',mimeType:'application/epub+zip',compression:'DEFLATE',compressionOptions:{level:6}},m=>$('bar').style.width=(65+Math.round(m.percent*.35))+'%');const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=(($('filename').value.trim()||'book.epub').replace(/\.epub$/i,''))+'.epub';a.click();URL.revokeObjectURL(url);$('bar').style.width='100%';$('status').textContent='Finished! Your EPUB download should begin now.';}catch(err){console.error(err);$('status').textContent='Conversion failed: '+err.message;}finally{btn.disabled=false;}};
+</script></body></html>
